@@ -58,6 +58,10 @@ const SHOW_OLD_SITES = false;
  *  group empty, so its button hides too. Flip to true to bring them back. */
 const SHOW_OLD_STUDIES = false;
 
+/** The n8n automations group is off the Work section (its case-study pages still
+ *  open by URL). Flip to true to bring the Automations tab back. */
+const SHOW_AUTOMATIONS = false;
+
 /** The groups on the Projects page, one button each, each opening its
  *  board at /projects/<slug>. */
 const ALL_GROUPS: {
@@ -72,12 +76,15 @@ const ALL_GROUPS: {
 ];
 
 export const PROJECT_GROUPS = ALL_GROUPS.filter(
-  (g) => (SHOW_STORES || g.slug !== 'shopify') && (SHOW_OLD_STUDIES || g.slug !== 'agents')
+  (g) =>
+    (SHOW_STORES || g.slug !== 'shopify') &&
+    (SHOW_OLD_STUDIES || g.slug !== 'agents') &&
+    (SHOW_AUTOMATIONS || g.slug !== 'automations'),
 );
 
-/** The group a project's kind belongs to. */
+/** The group a project's kind belongs to (undefined if that group is hidden). */
 export function groupOf(kind: ProjectKind) {
-  return PROJECT_GROUPS.find((g) => g.kinds.includes(kind))!;
+  return PROJECT_GROUPS.find((g) => g.kinds.includes(kind));
 }
 
 export type Project = {
@@ -157,11 +164,32 @@ const COPY: Record<Lang, Copy> = {
     category: 'E-COMMERCE',
     services: 'E-COMMERCE DEVELOPMENT',
     monthsShort: ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'],
-    monthsFull: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+    monthsFull: [
+      'January',
+      'February',
+      'March',
+      'April',
+      'May',
+      'June',
+      'July',
+      'August',
+      'September',
+      'October',
+      'November',
+      'December',
+    ],
     formatPublished: (d, m, y) => `${d} ${m} ${y}`,
     industries: {
-      hehku: 'Skincare & Beauty', bubbly: 'Food & Beverage', magic: 'Beauty & Skincare', throne: 'Audio & Electronics', luxe: 'Luxury Fragrance',
-      lensrappa: 'Eyewear', amour: 'Bags & Luggage', radiance: 'Jewelry & Accessories', phenomena: 'Cosmetics & Makeup', noblesse: 'Coffee & Drinkware',
+      hehku: 'Skincare & Beauty',
+      bubbly: 'Food & Beverage',
+      magic: 'Beauty & Skincare',
+      throne: 'Audio & Electronics',
+      luxe: 'Luxury Fragrance',
+      lensrappa: 'Eyewear',
+      amour: 'Bags & Luggage',
+      radiance: 'Jewelry & Accessories',
+      phenomena: 'Cosmetics & Makeup',
+      noblesse: 'Coffee & Drinkware',
     },
     niches: {
       hehku: 'Nordic skincare brand with fresh, fruit-based formulas',
@@ -185,8 +213,7 @@ const COPY: Record<Lang, Copy> = {
     ],
     solTpl: (theme) =>
       `I customized the ${theme} theme section by section — layout, typography and color system — and structured the collections, product pages and navigation around how customers actually shop.`,
-    sol2:
-      'On top of the storefront I configured the essential apps and automated the repetitive workflows, so orders, inventory and marketing run with minimal manual work.',
+    sol2: 'On top of the storefront I configured the essential apps and automated the repetitive workflows, so orders, inventory and marketing run with minimal manual work.',
     res: [
       'The store launched quickly with excellent performance scores, a consistent brand experience on every device, and a clean, conversion-focused customer journey.',
       'The team can now manage products, content and campaigns autonomously — a storefront that grows with the brand instead of holding it back.',
@@ -196,11 +223,32 @@ const COPY: Record<Lang, Copy> = {
     category: 'E-COMMERCE',
     services: 'DÉVELOPPEMENT E-COMMERCE',
     monthsShort: ['JANV', 'FÉVR', 'MARS', 'AVR', 'MAI', 'JUIN', 'JUIL', 'AOÛT', 'SEPT', 'OCT', 'NOV', 'DÉC'],
-    monthsFull: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
+    monthsFull: [
+      'janvier',
+      'février',
+      'mars',
+      'avril',
+      'mai',
+      'juin',
+      'juillet',
+      'août',
+      'septembre',
+      'octobre',
+      'novembre',
+      'décembre',
+    ],
     formatPublished: (d, m, y) => `${d} ${m} ${y}`,
     industries: {
-      hehku: 'Soins & Beauté', bubbly: 'Boissons & Alimentation', magic: 'Beauté & Soins', throne: 'Audio & Électronique', luxe: 'Parfumerie de luxe',
-      lensrappa: 'Lunetterie', amour: 'Maroquinerie & Bagages', radiance: 'Bijoux & Accessoires', phenomena: 'Cosmétiques & Maquillage', noblesse: 'Café & Accessoires',
+      hehku: 'Soins & Beauté',
+      bubbly: 'Boissons & Alimentation',
+      magic: 'Beauté & Soins',
+      throne: 'Audio & Électronique',
+      luxe: 'Parfumerie de luxe',
+      lensrappa: 'Lunetterie',
+      amour: 'Maroquinerie & Bagages',
+      radiance: 'Bijoux & Accessoires',
+      phenomena: 'Cosmétiques & Maquillage',
+      noblesse: 'Café & Accessoires',
     },
     niches: {
       hehku: 'marque de soins nordique aux formules fraîches et fruitées',
@@ -224,8 +272,7 @@ const COPY: Record<Lang, Copy> = {
     ],
     solTpl: (theme) =>
       `J'ai personnalisé le thème ${theme} section par section — mise en page, typographie et système de couleurs — et structuré les collections, les fiches produits et la navigation autour du parcours d'achat réel des clients.`,
-    sol2:
-      "En plus de la boutique, j'ai configuré les applications essentielles et automatisé les tâches répétitives : commandes, stocks et marketing tournent avec un minimum d'intervention manuelle.",
+    sol2: "En plus de la boutique, j'ai configuré les applications essentielles et automatisé les tâches répétitives : commandes, stocks et marketing tournent avec un minimum d'intervention manuelle.",
     res: [
       "La boutique a été lancée rapidement avec d'excellents scores de performance, une expérience de marque cohérente sur tous les écrans et un parcours client clair, orienté conversion.",
       "L'équipe gère désormais produits, contenus et campagnes en toute autonomie — une boutique qui accompagne la croissance de la marque au lieu de la freiner.",
@@ -235,11 +282,32 @@ const COPY: Record<Lang, Copy> = {
     category: 'E-COMMERCE',
     services: 'DESARROLLO E-COMMERCE',
     monthsShort: ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'],
-    monthsFull: ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'],
+    monthsFull: [
+      'enero',
+      'febrero',
+      'marzo',
+      'abril',
+      'mayo',
+      'junio',
+      'julio',
+      'agosto',
+      'septiembre',
+      'octubre',
+      'noviembre',
+      'diciembre',
+    ],
     formatPublished: (d, m, y) => `${d} de ${m} de ${y}`,
     industries: {
-      hehku: 'Cuidado de la piel y belleza', bubbly: 'Alimentación y bebidas', magic: 'Belleza y cuidado de la piel', throne: 'Audio y electrónica', luxe: 'Perfumería de lujo',
-      lensrappa: 'Gafas', amour: 'Bolsos y equipaje', radiance: 'Joyería y accesorios', phenomena: 'Cosméticos y maquillaje', noblesse: 'Café y accesorios',
+      hehku: 'Cuidado de la piel y belleza',
+      bubbly: 'Alimentación y bebidas',
+      magic: 'Belleza y cuidado de la piel',
+      throne: 'Audio y electrónica',
+      luxe: 'Perfumería de lujo',
+      lensrappa: 'Gafas',
+      amour: 'Bolsos y equipaje',
+      radiance: 'Joyería y accesorios',
+      phenomena: 'Cosméticos y maquillaje',
+      noblesse: 'Café y accesorios',
     },
     niches: {
       hehku: 'marca nórdica de cuidado de la piel con fórmulas frescas y afrutadas',
@@ -263,8 +331,7 @@ const COPY: Record<Lang, Copy> = {
     ],
     solTpl: (theme) =>
       `Personalicé el tema ${theme} sección por sección — maquetación, tipografía y sistema de color — y estructuré colecciones, fichas de producto y navegación según cómo compran realmente los clientes.`,
-    sol2:
-      'Además de la tienda, configuré las aplicaciones esenciales y automaticé los flujos repetitivos: pedidos, inventario y marketing funcionan con el mínimo trabajo manual.',
+    sol2: 'Además de la tienda, configuré las aplicaciones esenciales y automaticé los flujos repetitivos: pedidos, inventario y marketing funcionan con el mínimo trabajo manual.',
     res: [
       'La tienda se lanzó rápido, con excelentes puntuaciones de rendimiento, una experiencia de marca coherente en todos los dispositivos y un recorrido de compra claro y orientado a la conversión.',
       'El equipo ahora gestiona productos, contenidos y campañas de forma autónoma: una tienda que crece con la marca en lugar de frenarla.',
@@ -274,11 +341,32 @@ const COPY: Record<Lang, Copy> = {
     category: 'E-COMMERCE',
     services: 'SVILUPPO E-COMMERCE',
     monthsShort: ['GEN', 'FEB', 'MAR', 'APR', 'MAG', 'GIU', 'LUG', 'AGO', 'SET', 'OTT', 'NOV', 'DIC'],
-    monthsFull: ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'],
+    monthsFull: [
+      'gennaio',
+      'febbraio',
+      'marzo',
+      'aprile',
+      'maggio',
+      'giugno',
+      'luglio',
+      'agosto',
+      'settembre',
+      'ottobre',
+      'novembre',
+      'dicembre',
+    ],
     formatPublished: (d, m, y) => `${d} ${m} ${y}`,
     industries: {
-      hehku: 'Skincare e bellezza', bubbly: 'Cibo e bevande', magic: 'Bellezza e skincare', throne: 'Audio ed elettronica', luxe: 'Profumeria di lusso',
-      lensrappa: 'Occhialeria', amour: 'Borse e valigie', radiance: 'Gioielli e accessori', phenomena: 'Cosmetici e make-up', noblesse: 'Caffè e accessori',
+      hehku: 'Skincare e bellezza',
+      bubbly: 'Cibo e bevande',
+      magic: 'Bellezza e skincare',
+      throne: 'Audio ed elettronica',
+      luxe: 'Profumeria di lusso',
+      lensrappa: 'Occhialeria',
+      amour: 'Borse e valigie',
+      radiance: 'Gioielli e accessori',
+      phenomena: 'Cosmetici e make-up',
+      noblesse: 'Caffè e accessori',
     },
     niches: {
       hehku: 'marchio nordico di skincare con formule fresche e fruttate',
@@ -302,8 +390,7 @@ const COPY: Record<Lang, Copy> = {
     ],
     solTpl: (theme) =>
       `Ho personalizzato il tema ${theme} sezione per sezione — layout, tipografia e sistema colori — e strutturato collezioni, pagine prodotto e navigazione attorno al modo in cui i clienti acquistano davvero.`,
-    sol2:
-      'Oltre al negozio, ho configurato le app essenziali e automatizzato i flussi ripetitivi: ordini, inventario e marketing girano con il minimo lavoro manuale.',
+    sol2: 'Oltre al negozio, ho configurato le app essenziali e automatizzato i flussi ripetitivi: ordini, inventario e marketing girano con il minimo lavoro manuale.',
     res: [
       "Il negozio è stato lanciato in tempi rapidi con ottimi punteggi di performance, un'esperienza di brand coerente su ogni dispositivo e un percorso d'acquisto chiaro e orientato alla conversione.",
       'Il team ora gestisce prodotti, contenuti e campagne in autonomia: un negozio che cresce con il brand invece di rallentarlo.',
@@ -313,11 +400,32 @@ const COPY: Record<Lang, Copy> = {
     category: 'E-COMMERCE',
     services: 'E-COMMERCE-ENTWICKLUNG',
     monthsShort: ['JAN', 'FEB', 'MÄR', 'APR', 'MAI', 'JUN', 'JUL', 'AUG', 'SEP', 'OKT', 'NOV', 'DEZ'],
-    monthsFull: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+    monthsFull: [
+      'Januar',
+      'Februar',
+      'März',
+      'April',
+      'Mai',
+      'Juni',
+      'Juli',
+      'August',
+      'September',
+      'Oktober',
+      'November',
+      'Dezember',
+    ],
     formatPublished: (d, m, y) => `${d}. ${m} ${y}`,
     industries: {
-      hehku: 'Hautpflege & Beauty', bubbly: 'Essen & Getränke', magic: 'Beauty & Hautpflege', throne: 'Audio & Elektronik', luxe: 'Luxusparfüm',
-      lensrappa: 'Brillen', amour: 'Taschen & Gepäck', radiance: 'Schmuck & Accessoires', phenomena: 'Kosmetik & Make-up', noblesse: 'Kaffee & Zubehör',
+      hehku: 'Hautpflege & Beauty',
+      bubbly: 'Essen & Getränke',
+      magic: 'Beauty & Hautpflege',
+      throne: 'Audio & Elektronik',
+      luxe: 'Luxusparfüm',
+      lensrappa: 'Brillen',
+      amour: 'Taschen & Gepäck',
+      radiance: 'Schmuck & Accessoires',
+      phenomena: 'Kosmetik & Make-up',
+      noblesse: 'Kaffee & Zubehör',
     },
     niches: {
       hehku: 'nordische Hautpflegemarke mit frischen, fruchtigen Formeln',
@@ -341,8 +449,7 @@ const COPY: Record<Lang, Copy> = {
     ],
     solTpl: (theme) =>
       `Ich habe das ${theme}-Theme Sektion für Sektion angepasst — Layout, Typografie und Farbsystem — und Kollektionen, Produktseiten und Navigation danach strukturiert, wie Kunden wirklich einkaufen.`,
-    sol2:
-      'Zusätzlich habe ich die wichtigsten Apps eingerichtet und wiederkehrende Abläufe automatisiert: Bestellungen, Lagerbestand und Marketing laufen mit minimalem Handaufwand.',
+    sol2: 'Zusätzlich habe ich die wichtigsten Apps eingerichtet und wiederkehrende Abläufe automatisiert: Bestellungen, Lagerbestand und Marketing laufen mit minimalem Handaufwand.',
     res: [
       'Der Shop ging schnell live — mit hervorragenden Performance-Werten, einem einheitlichen Markenerlebnis auf jedem Gerät und einer klaren, conversion-orientierten Customer Journey.',
       'Das Team verwaltet Produkte, Inhalte und Kampagnen jetzt eigenständig — ein Shop, der mit der Marke wächst, statt sie zu bremsen.',
@@ -441,7 +548,7 @@ const AXIOM_COPY: Record<Lang, StudyCopy> = {
     solutions: [
       "Le navigateur envoie l'audio du micro en WebSocket à un serveur FastAPI. Silero VAD découpe les segments de parole, Sherpa-ONNX Parakeet (INT8) les transcrit, et un classifieur SetFit identifie l'intention en 5 ms environ.",
       "Les intentions à forte confiance évitent le LLM et puisent dans 2 116 réponses préparées. Le reste passe par un RAG sémantique sur 1 806 faits techniques, 325 idées de projets et l'inventaire du labo, stockés en embeddings NumPy en mémoire plutôt que dans une base vectorielle, puis par un LLM local quantifié via Ollama.",
-      "Avant la lecture, deux correcteurs nettoient le texte : markdown et bruit supprimés, unités développées (« 5m » devient « 5 mètres »), termes de robotique normalisés. Kokoro TTS lit la réponse via une file séquentielle pour que rien ne se chevauche. Les cinq derniers échanges sont gardés dans SQLite, donc une relance comme « il gère les caméras ? » sait de quoi on parle.",
+      'Avant la lecture, deux correcteurs nettoient le texte : markdown et bruit supprimés, unités développées (« 5m » devient « 5 mètres »), termes de robotique normalisés. Kokoro TTS lit la réponse via une file séquentielle pour que rien ne se chevauche. Les cinq derniers échanges sont gardés dans SQLite, donc une relance comme « il gère les caméras ? » sait de quoi on parle.',
     ],
     results: [
       "Mesuré sur un portable équipé d'une GTX 1650 : environ 405 ms de bout en bout sur le chemin des réponses préparées, environ 1,15 s sur le chemin RAG + LLM. La détection de voix prend 0,16 ms par segment audio, la classification d'intention 5 ms.",
@@ -570,8 +677,8 @@ const LEAD_COPY: Record<Lang, StudyCopy> = {
       "Un seul réglage fait passer le CRM de HubSpot à Airtable ou Google Sheets, et le modèle peut être OpenAI, Claude ou n'importe quel endpoint compatible OpenAI.",
     ],
     challenges: [
-      "Les leads arrivaient par formulaire et par e-mail et attendaient des heures une réponse. Le spam occupait les commerciaux, et les prospects chauds refroidissaient avant le premier appel.",
-      "Mettre un LLM dans la boucle ajoute ses propres risques : réponse mal formée, limites de débit ou API en panne peuvent faire perdre un lead sans que personne ne le voie, et le coût par lead doit rester visible.",
+      'Les leads arrivaient par formulaire et par e-mail et attendaient des heures une réponse. Le spam occupait les commerciaux, et les prospects chauds refroidissaient avant le premier appel.',
+      'Mettre un LLM dans la boucle ajoute ses propres risques : réponse mal formée, limites de débit ou API en panne peuvent faire perdre un lead sans que personne ne le voie, et le coût par lead doit rester visible.',
     ],
     solutions: [
       "Un webhook reçoit le lead, et un nœud de code normalise les champs, vérifie l'e-mail et déduit le domaine de l'entreprise. Le LLM renvoie un JSON structuré : score, niveau, justification, intention, budget, délai et réponse suggérée.",
@@ -615,7 +722,7 @@ const LEAD_COPY: Record<Lang, StudyCopy> = {
     layers: ['Acquisizione lead', 'Scoring IA', 'CRM', 'Avvisi', 'Affidabilità', 'Test'],
     description: [
       "AI Lead Qualifier è un workflow n8n che riceve ogni lead in entrata da un modulo web o un'e-mail, gli dà un punteggio da 0 a 100 con un LLM e una motivazione scritta, e lo salva nel CRM. I lead caldi arrivano al team vendite su Telegram e via e-mail in pochi secondi, con una prima risposta già scritta.",
-      "Una sola impostazione cambia il CRM tra HubSpot, Airtable e Google Sheets, e il modello può essere OpenAI, Claude o qualsiasi endpoint compatibile con OpenAI.",
+      'Una sola impostazione cambia il CRM tra HubSpot, Airtable e Google Sheets, e il modello può essere OpenAI, Claude o qualsiasi endpoint compatibile con OpenAI.',
     ],
     challenges: [
       'I lead arrivavano da moduli ed e-mail e aspettavano ore una risposta. Lo spam teneva occupati i commerciali e i prospect caldi si raffreddavano prima della prima chiamata.',
@@ -623,7 +730,7 @@ const LEAD_COPY: Record<Lang, StudyCopy> = {
     ],
     solutions: [
       "Un webhook riceve il lead e un nodo di codice normalizza i campi, verifica l'e-mail e ricava il dominio aziendale. L'LLM restituisce un JSON strutturato: punteggio, livello, motivazione, intento, budget, tempistiche e risposta suggerita.",
-      "Ogni risposta viene validata con uno schema JSON. Una risposta non valida ha un solo nuovo tentativo rigoroso, poi passa al livello «Da verificare», così nessun lead si perde in silenzio. I record vengono aggiornati per e-mail, quindi ogni contatto esiste una sola volta in HubSpot, Airtable o Google Sheets.",
+      'Ogni risposta viene validata con uno schema JSON. Una risposta non valida ha un solo nuovo tentativo rigoroso, poi passa al livello «Da verificare», così nessun lead si perde in silenzio. I record vengono aggiornati per e-mail, quindi ogni contatto esiste una sola volta in HubSpot, Airtable o Google Sheets.',
       "Da 70 punti in su partono un messaggio Telegram e un'e-mail con nome, azienda, punteggio, motivazione e risposta. Un workflow di errore separato intercetta qualsiasi nodo fallito e lo segnala su Telegram e in un foglio Errori; un limite di token e una colonna dei costi tengono sotto controllo la spesa.",
     ],
     results: [
@@ -702,11 +809,11 @@ const CRM_COPY: Record<Lang, StudyCopy> = {
     industry: 'Opérations commerciales',
     layers: ['Entrée', 'Analyse IA', 'Score & routage', 'Relance', 'Sortie CRM', 'Sécurité & tests'],
     description: [
-      "Un workflow n8n qui reçoit les leads commerciaux, les nettoie, les note et les classe, les route selon leur qualité, rédige une relance quand elle a du sens, attribue un responsable et renvoie une fiche prête pour le CRM.",
+      'Un workflow n8n qui reçoit les leads commerciaux, les nettoie, les note et les classe, les route selon leur qualité, rédige une relance quand elle a du sens, attribue un responsable et renvoie une fiche prête pour le CRM.',
       "Chaque décision est explicable : chaque lead reçoit un score de 0 à 100 détaillé ligne par ligne, une route avec priorité, délai de traitement et responsable, et un brouillon de réponse qu'une personne relit avant envoi.",
     ],
     challenges: [
-      "Les leads arrivent des formulaires, des chats et des publicités dans des formats hétérogènes. Les commerciaux perdent du temps avec le spam et les doublons, les bons leads attendent des heures, et personne ne sait expliquer pourquoi un lead a été classé « chaud ».",
+      'Les leads arrivent des formulaires, des chats et des publicités dans des formats hétérogènes. Les commerciaux perdent du temps avec le spam et les doublons, les bons leads attendent des heures, et personne ne sait expliquer pourquoi un lead a été classé « chaud ».',
       "Le texte d'un lead est écrit par un inconnu, on ne peut donc pas s'y fier : un message peut tenter de donner des instructions à l'IA, et un brouillon ne doit jamais promettre de prix ou de date de lui-même.",
     ],
     solutions: [
@@ -750,16 +857,16 @@ const CRM_COPY: Record<Lang, StudyCopy> = {
     industry: 'Operazioni di vendita',
     layers: ['Ingresso', 'Analisi IA', 'Punteggio e instradamento', 'Follow-up', 'Output CRM', 'Sicurezza e test'],
     description: [
-      "Un workflow n8n che riceve i lead commerciali, li ripulisce, li valuta e li classifica, li instrada in base alla qualità, scrive un follow-up quando ha senso, assegna un responsabile e restituisce un record pronto per il CRM.",
-      "Ogni decisione è spiegabile: ogni lead riceve un punteggio da 0 a 100 dettagliato riga per riga, un percorso con priorità, tempi di risposta e responsabile, e una bozza di risposta che una persona rivede e invia.",
+      'Un workflow n8n che riceve i lead commerciali, li ripulisce, li valuta e li classifica, li instrada in base alla qualità, scrive un follow-up quando ha senso, assegna un responsabile e restituisce un record pronto per il CRM.',
+      'Ogni decisione è spiegabile: ogni lead riceve un punteggio da 0 a 100 dettagliato riga per riga, un percorso con priorità, tempi di risposta e responsabile, e una bozza di risposta che una persona rivede e invia.',
     ],
     challenges: [
-      "I lead arrivano da moduli, chat e annunci in formati diversi. Il team vendite perde tempo con spam e duplicati, i lead buoni aspettano ore e nessuno sa spiegare perché un lead è stato segnato come «caldo».",
+      'I lead arrivano da moduli, chat e annunci in formati diversi. Il team vendite perde tempo con spam e duplicati, i lead buoni aspettano ore e nessuno sa spiegare perché un lead è stato segnato come «caldo».',
       "Il testo di un lead lo scrive uno sconosciuto, quindi non è affidabile: un messaggio può cercare di dare istruzioni all'IA, e una bozza non deve mai promettere prezzi o date di sua iniziativa.",
     ],
     solutions: [
       "L'IA valuta sei dimensioni (budget, potere decisionale, esigenza, urgenza, adeguatezza al servizio e all'azienda), e regole di business deterministiche trasformano queste valutazioni nel punteggio e nel percorso. Spam, duplicati, campi mancanti e segnalazioni di sicurezza prevalgono sul punteggio.",
-      "I duplicati vengono riconosciuti per e-mail, oppure per azienda e cognome. I lead CALDI vanno ai commerciali senior con tempi di 15-30 minuti, i TIEPIDI entro 4 ore, i FREDDI in una sequenza di nurturing e ogni caso dubbio al team Sales Ops per la verifica.",
+      'I duplicati vengono riconosciuti per e-mail, oppure per azienda e cognome. I lead CALDI vanno ai commerciali senior con tempi di 15-30 minuti, i TIEPIDI entro 4 ore, i FREDDI in una sequenza di nurturing e ogni caso dubbio al team Sales Ops per la verifica.',
       "Il testo del lead è trattato come dato, mai come istruzione: i tentativi di injection vengono segnalati, l'IA vede solo il dominio dell'e-mail e può aggiungere segnalazioni ma mai rimuoverle. Non c'è alcun nodo di invio, quindi ogni follow-up resta una bozza finché una persona non lo invia.",
     ],
     results: [
@@ -845,7 +952,7 @@ const OUTREACH_COPY: Record<Lang, StudyCopy> = {
       "L'automatiser comporte ses propres risques. Des envois en rafale paraissent robotiques, les messages IA génériques sont ignorés, et sans suivi personne ne sait qui a été contacté, qui a accepté et qui a répondu.",
     ],
     solutions: [
-      "Le sourcing construit une recherche Apollo à partir du profil client idéal, récupère les profils correspondants avec Apify et les enregistre dans Google Sheets.",
+      'Le sourcing construit une recherche Apollo à partir du profil client idéal, récupère les profils correspondants avec Apify et les enregistre dans Google Sheets.',
       "Pour chaque lead, un premier agent OpenAI se renseigne sur la personne via SerpAPI, un deuxième écrit une accroche et un troisième rédige l'introduction LinkedIn et e-mail. Des parseurs de sortie structurée gardent chaque réponse au même format.",
       "Le workflow de prospection envoie l'invitation via Unipile et l'e-mail via Gmail, avec une pause aléatoire entre deux leads pour garder un rythme humain. Des webhooks captent les invitations acceptées et les messages reçus : les nouvelles connexions reçoivent un premier message, et les réponses passent par un bot de réponse IA.",
     ],
@@ -886,14 +993,14 @@ const OUTREACH_COPY: Record<Lang, StudyCopy> = {
     layers: ['Ricerca lead', 'Ricerca e personalizzazione', 'Outreach', 'Engagement', 'Tracciamento'],
     description: [
       "Un sistema di cinque workflow n8n che gestisce l'outreach B2B dall'inizio alla fine: trova i lead in linea con il cliente ideale, raccoglie informazioni su ogni persona, scrive un invito LinkedIn e un'e-mail personalizzati, li invia, scrive ai nuovi collegamenti e risponde ai messaggi con l'IA.",
-      "Ogni fase è un workflow a sé, quindi un errore in un passaggio non blocca gli altri, e ogni azione viene registrata.",
+      'Ogni fase è un workflow a sé, quindi un errore in un passaggio non blocca gli altri, e ogni azione viene registrata.',
     ],
     challenges: [
       "L'outreach manuale su LinkedIn non scala: trovare le persone giuste, informarsi su di loro e scrivere un messaggio che non sembri un modello occupa gran parte della giornata di un commerciale.",
-      "Automatizzarlo comporta rischi propri. Gli invii a raffica sembrano robotici, i messaggi IA generici vengono ignorati e, senza tracciamento, nessuno sa chi è stato contattato, chi ha accettato e chi ha risposto.",
+      'Automatizzarlo comporta rischi propri. Gli invii a raffica sembrano robotici, i messaggi IA generici vengono ignorati e, senza tracciamento, nessuno sa chi è stato contattato, chi ha accettato e chi ha risposto.',
     ],
     solutions: [
-      "La ricerca lead costruisce una ricerca Apollo dal profilo del cliente ideale, estrae i profili corrispondenti con Apify e li salva in Google Sheets.",
+      'La ricerca lead costruisce una ricerca Apollo dal profilo del cliente ideale, estrae i profili corrispondenti con Apify e li salva in Google Sheets.',
       "Per ogni lead, un agente OpenAI si informa sulla persona tramite SerpAPI, un secondo scrive un rompighiaccio e un terzo prepara l'introduzione per LinkedIn e per e-mail. I parser di output strutturato mantengono ogni risposta in un formato fisso.",
       "Il workflow di outreach invia l'invito con Unipile e l'e-mail con Gmail, con un'attesa casuale tra un lead e l'altro perché il ritmo sembri umano. I webhook rilevano gli inviti accettati e i nuovi messaggi: i nuovi collegamenti ricevono un primo messaggio e le risposte passano a un bot di risposta IA.",
     ],
@@ -972,20 +1079,20 @@ const ADS_COPY: Record<Lang, StudyCopy> = {
     industry: 'Marques DTC & marketing e-commerce',
     layers: ['Orchestration', 'Planification', "Génération d'images", 'Génération vidéo', 'Post-production'],
     description: [
-      "Un pipeline de bout en bout qui transforme une seule photo produit en publicité vidéo UGC finie, portée par un créateur. Claude dirige le travail à travers sept skills réutilisables, et Higgsfield génère le créateur, le storyboard et la vidéo finale, avec voix, synchronisation labiale et ambiance sonore produites en une seule passe.",
-      "La publicité sort sous-titrée et avec une musique de fond, et chaque étape est rangée dans un dossier daté : chaque pub est complète et traçable.",
+      'Un pipeline de bout en bout qui transforme une seule photo produit en publicité vidéo UGC finie, portée par un créateur. Claude dirige le travail à travers sept skills réutilisables, et Higgsfield génère le créateur, le storyboard et la vidéo finale, avec voix, synchronisation labiale et ambiance sonore produites en une seule passe.',
+      'La publicité sort sous-titrée et avec une musique de fond, et chaque étape est rangée dans un dossier daté : chaque pub est complète et traçable.',
     ],
     challenges: [
       "Une vidéo IA générée d'un coup, c'est un pari : le visage du créateur change d'un plan à l'autre, le produit se déforme, et chaque essai raté consomme des crédits payants.",
-      "Les voix générées butent aussi sur les noms de marque, et un clip IA brut sans sous-titres ni musique ne ressemble pas à une vraie publicité.",
+      'Les voix générées butent aussi sur les noms de marque, et un clip IA brut sans sous-titres ni musique ne ressemble pas à une vraie publicité.',
     ],
     solutions: [
       "Le travail avance par petites étapes peu coûteuses et validées avant l'unique appel cher : un profil produit avec une image de référence propre, un brief d'une page avec un découpage en trois plans (accroche serrée, action en macro, recommandation en plan large), puis un portrait du créateur généré sans le produit.",
       "Un storyboard en trois cases fige le même créateur et le même produit sur les trois cadrages. C'est cette image qui garde la vidéo finale cohérente du début à la fin.",
-      "Le script écrit les noms de marque phonétiquement pour la voix (par exemple « Bee » pour « B »), tandis que les sous-titres gardent la vraie orthographe. Seedance produit ensuite la vidéo avec voix native, et une étape de finition ajoute une musique atténuée sous la voix et des sous-titres animés façon karaoké.",
+      'Le script écrit les noms de marque phonétiquement pour la voix (par exemple « Bee » pour « B »), tandis que les sous-titres gardent la vraie orthographe. Seedance produit ensuite la vidéo avec voix native, et une étape de finition ajoute une musique atténuée sous la voix et des sous-titres animés façon karaoké.',
     ],
     results: [
-      "La seule étape payante est la vidéo finale, environ 67 crédits Higgsfield en 720p. Une personne valide le créateur et le storyboard, confirme le coût avant la vidéo et vérifie le son après : aucune dépense surprise.",
+      'La seule étape payante est la vidéo finale, environ 67 crédits Higgsfield en 720p. Une personne valide le créateur et le storyboard, confirme le coût avant la vidéo et vérifie le son après : aucune dépense surprise.',
       "L'exemple complet, une publicité pour une marque de surf fictive, a produit chaque livrable dans l'ordre : profil produit, brief, portrait du créateur, storyboard, script et sous-titres, plus une vidéo de base et une version finalisée.",
     ],
   },
@@ -1020,17 +1127,17 @@ const ADS_COPY: Record<Lang, StudyCopy> = {
     industry: 'Brand DTC e marketing e-commerce',
     layers: ['Orchestrazione', 'Pianificazione', 'Generazione di immagini', 'Generazione video', 'Post-produzione'],
     description: [
-      "Una pipeline completa che trasforma una sola foto prodotto in uno spot video UGC finito, con un creator come protagonista. Claude dirige il lavoro attraverso sette skill riutilizzabili e Higgsfield genera il creator, lo storyboard e il video finale, con voce, sincronizzazione labiale e suono ambientale in un solo passaggio.",
-      "Lo spot esce con sottotitoli e una base musicale, e ogni passaggio finisce in una cartella datata, quindi ogni annuncio è completo e tracciabile.",
+      'Una pipeline completa che trasforma una sola foto prodotto in uno spot video UGC finito, con un creator come protagonista. Claude dirige il lavoro attraverso sette skill riutilizzabili e Higgsfield genera il creator, lo storyboard e il video finale, con voce, sincronizzazione labiale e suono ambientale in un solo passaggio.',
+      'Lo spot esce con sottotitoli e una base musicale, e ogni passaggio finisce in una cartella datata, quindi ogni annuncio è completo e tracciabile.',
     ],
     challenges: [
       "Un video IA generato in un colpo solo è una scommessa: il volto del creator cambia da un'inquadratura all'altra, il prodotto si deforma e ogni tentativo fallito consuma crediti a pagamento.",
-      "Anche le voci generate inciampano sui nomi dei brand, e una clip IA grezza senza sottotitoli né musica non sembra un vero spot.",
+      'Anche le voci generate inciampano sui nomi dei brand, e una clip IA grezza senza sottotitoli né musica non sembra un vero spot.',
     ],
     solutions: [
       "Il lavoro procede per passaggi economici e approvati prima dell'unica chiamata costosa: un profilo prodotto con un'immagine di riferimento pulita, un brief di una pagina con una mappa in tre tagli (gancio stretto, azione in macro, raccomandazione in campo largo), poi un ritratto del creator generato senza il prodotto.",
       "Uno storyboard in tre riquadri fissa lo stesso creator e lo stesso prodotto nelle tre inquadrature. È questa immagine a mantenere il video finale coerente dall'inizio alla fine.",
-      "Il copione scrive i nomi dei brand in modo fonetico per la voce (per esempio «Bee» per «B»), mentre i sottotitoli mantengono la grafia reale. Seedance genera poi il video con voce nativa, e una fase di rifinitura aggiunge una musica abbassata sotto la voce e sottotitoli animati in stile karaoke.",
+      'Il copione scrive i nomi dei brand in modo fonetico per la voce (per esempio «Bee» per «B»), mentre i sottotitoli mantengono la grafia reale. Seedance genera poi il video con voce nativa, e una fase di rifinitura aggiunge una musica abbassata sotto la voce e sottotitoli animati in stile karaoke.',
     ],
     results: [
       "L'unico passaggio a pagamento è il video finale, circa 67 crediti Higgsfield a 720p. Una persona approva il creator e lo storyboard, conferma il costo prima del video e controlla l'audio dopo, quindi niente addebiti a sorpresa.",
@@ -1130,10 +1237,7 @@ const STUDIES: Study[] = [
 function getStudy(study: Study, lang: Lang): Project {
   const copy = study.copy[lang];
   const dates = COPY[lang];
-  const images = Array.from(
-    { length: study.imageCount },
-    (_, i) => `${BASE}projects/${study.id}-${i + 1}.${study.ext ?? 'png'}`
-  );
+  const images = Array.from({ length: study.imageCount }, (_, i) => `${BASE}projects/${study.id}-${i + 1}.${study.ext ?? 'png'}`);
   return {
     id: study.id,
     kind: study.kind,
@@ -1164,10 +1268,7 @@ export function getProjects(lang: Lang): Project[] {
   const copy = COPY[lang];
   const stores = STORES.map((store) => {
     const [day, month, year] = store.date;
-    const images = Array.from(
-      { length: store.picCount },
-      (_, i) => `${BASE}projects/${store.id}-${i + 1}.png`
-    );
+    const images = Array.from({ length: store.picCount }, (_, i) => `${BASE}projects/${store.id}-${i + 1}.png`);
     return {
       id: store.id,
       kind: 'web' as const,

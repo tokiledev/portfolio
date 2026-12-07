@@ -148,7 +148,10 @@ const SITES: Site[] = [
     id: 'synthflow',
     title: 'Synthflow',
     url: 'https://synthflow.ai',
-    imageCount: 3, aspect: '1440/900', ext: 'jpg', video: true,
+    imageCount: 3,
+    aspect: '1440/900',
+    ext: 'jpg',
+    video: true,
     about: {
       en: 'Synthflow is a no-code platform for building AI voice agents that answer and make phone calls for businesses.',
       fr: 'Synthflow est une plateforme no-code pour créer des agents vocaux IA qui passent et reçoivent les appels des entreprises.',
@@ -156,13 +159,22 @@ const SITES: Site[] = [
       it: 'Synthflow è una piattaforma no-code per creare agenti vocali IA che rispondono e fanno telefonate per le aziende.',
       de: 'Synthflow ist eine No-Code-Plattform für KI-Sprachagenten, die für Unternehmen Anrufe annehmen und tätigen.',
     },
-    industry: { en: 'AI Voice Agents', fr: 'Agents vocaux IA', es: 'Agentes de voz con IA', it: 'Agenti vocali IA', de: 'KI-Sprachagenten' },
+    industry: {
+      en: 'AI Voice Agents',
+      fr: 'Agents vocaux IA',
+      es: 'Agentes de voz con IA',
+      it: 'Agenti vocali IA',
+      de: 'KI-Sprachagenten',
+    },
   },
   {
     id: 'servicenow',
     title: 'ServiceNow',
     url: 'https://www.servicenow.com',
-    imageCount: 2, aspect: '1440/900', ext: 'jpg', video: false,
+    imageCount: 2,
+    aspect: '1440/900',
+    ext: 'jpg',
+    video: false,
     about: {
       en: 'ServiceNow is an enterprise platform that runs IT, HR and customer-service workflows, with AI agents that act on them.',
       fr: "ServiceNow est une plateforme d'entreprise qui fait tourner les workflows IT, RH et service client, avec des agents IA qui les exécutent.",
@@ -170,13 +182,22 @@ const SITES: Site[] = [
       it: 'ServiceNow è una piattaforma enterprise che gestisce i flussi IT, HR e assistenza clienti, con agenti IA che li eseguono.',
       de: 'ServiceNow ist eine Unternehmensplattform für IT-, HR- und Kundenservice-Workflows, mit KI-Agenten, die sie ausführen.',
     },
-    industry: { en: 'Enterprise Software', fr: "Logiciel d'entreprise", es: 'Software empresarial', it: 'Software enterprise', de: 'Unternehmenssoftware' },
+    industry: {
+      en: 'Enterprise Software',
+      fr: "Logiciel d'entreprise",
+      es: 'Software empresarial',
+      it: 'Software enterprise',
+      de: 'Unternehmenssoftware',
+    },
   },
   {
     id: 'bland',
     title: 'Bland AI',
     url: 'https://bland.ai',
-    imageCount: 9, aspect: '16/9', ext: 'png', video: true,
+    imageCount: 9,
+    aspect: '16/9',
+    ext: 'png',
+    video: true,
     about: {
       en: 'Bland AI builds AI phone agents for enterprises that handle inbound and outbound calls at scale.',
       fr: 'Bland AI conçoit des agents téléphoniques IA pour les entreprises, qui gèrent appels entrants et sortants à grande échelle.',
@@ -184,13 +205,22 @@ const SITES: Site[] = [
       it: 'Bland AI crea agenti telefonici IA per le aziende, che gestiscono chiamate in entrata e in uscita su larga scala.',
       de: 'Bland AI baut KI-Telefonagenten für Unternehmen, die eingehende und ausgehende Anrufe in großem Umfang abwickeln.',
     },
-    industry: { en: 'AI Phone Agents', fr: 'Agents téléphoniques IA', es: 'Agentes telefónicos con IA', it: 'Agenti telefonici IA', de: 'KI-Telefonagenten' },
+    industry: {
+      en: 'AI Phone Agents',
+      fr: 'Agents téléphoniques IA',
+      es: 'Agentes telefónicos con IA',
+      it: 'Agenti telefonici IA',
+      de: 'KI-Telefonagenten',
+    },
   },
   {
     id: 'clay',
     title: 'Clay',
     url: 'https://www.clay.com',
-    imageCount: 3, aspect: '16/9', ext: 'jpg', video: true,
+    imageCount: 3,
+    aspect: '16/9',
+    ext: 'jpg',
+    video: true,
     about: {
       en: 'Clay is a data platform for sales and growth teams: it pulls company and contact data from over 100 sources and uses AI agents to research and enrich every lead.',
       fr: "Clay est une plateforme de données pour les équipes commerciales et growth : elle récupère les données d'entreprises et de contacts dans plus de 100 sources et enrichit chaque lead avec des agents IA.",
@@ -198,13 +228,22 @@ const SITES: Site[] = [
       it: 'Clay è una piattaforma dati per team sales e growth: raccoglie dati su aziende e contatti da oltre 100 fonti e arricchisce ogni lead con agenti IA.',
       de: 'Clay ist eine Datenplattform für Sales- und Growth-Teams: Sie zieht Firmen- und Kontaktdaten aus über 100 Quellen und reichert jeden Lead mit KI-Agenten an.',
     },
-    industry: { en: 'Sales & Data Enrichment', fr: 'Vente & enrichissement de données', es: 'Ventas y enriquecimiento de datos', it: 'Vendite e arricchimento dati', de: 'Vertrieb & Datenanreicherung' },
+    industry: {
+      en: 'Sales & Data Enrichment',
+      fr: 'Vente & enrichissement de données',
+      es: 'Ventas y enriquecimiento de datos',
+      it: 'Vendite e arricchimento dati',
+      de: 'Vertrieb & Datenanreicherung',
+    },
   },
   {
     id: 'durable',
     title: 'Durable',
     url: 'https://durable.co',
-    imageCount: 3, aspect: '16/9', ext: 'jpg', video: true,
+    imageCount: 3,
+    aspect: '16/9',
+    ext: 'jpg',
+    video: true,
     about: {
       en: 'Durable is an AI website builder for small businesses: it generates a full site in seconds and adds tools to run the business, like a CRM and invoicing.',
       fr: 'Durable est un créateur de sites IA pour les petites entreprises : il génère un site complet en quelques secondes et ajoute des outils de gestion, comme un CRM et la facturation.',
@@ -212,13 +251,22 @@ const SITES: Site[] = [
       it: 'Durable è un website builder IA per piccole imprese: genera un sito completo in pochi secondi e aggiunge strumenti di gestione, come un CRM e la fatturazione.',
       de: 'Durable ist ein KI-Website-Baukasten für kleine Unternehmen: Er erstellt in Sekunden eine komplette Website und bringt Werkzeuge wie CRM und Rechnungen mit.',
     },
-    industry: { en: 'AI Website Builder', fr: 'Création de sites IA', es: 'Creador de sitios con IA', it: 'Website builder IA', de: 'KI-Website-Baukasten' },
+    industry: {
+      en: 'AI Website Builder',
+      fr: 'Création de sites IA',
+      es: 'Creador de sitios con IA',
+      it: 'Website builder IA',
+      de: 'KI-Website-Baukasten',
+    },
   },
   {
     id: 'framer-ai',
     title: 'Framer',
     url: 'https://www.framer.com',
-    imageCount: 3, aspect: '16/9', ext: 'jpg', video: true,
+    imageCount: 3,
+    aspect: '16/9',
+    ext: 'jpg',
+    video: true,
     about: {
       en: 'Framer is a website builder for designers and teams, with AI that drafts and edits pages and one-click publishing from the canvas.',
       fr: 'Framer est un outil de création de sites pour designers et équipes, avec une IA qui génère et modifie les pages et une publication en un clic depuis le canevas.',
@@ -226,13 +274,22 @@ const SITES: Site[] = [
       it: 'Framer è un website builder per designer e team, con un’IA che crea e modifica le pagine e pubblicazione in un clic dalla canvas.',
       de: 'Framer ist ein Website-Baukasten für Designer und Teams, mit KI, die Seiten entwirft und bearbeitet, und Veröffentlichung per Klick aus dem Canvas.',
     },
-    industry: { en: 'Website Builder', fr: 'Création de sites web', es: 'Creador de sitios web', it: 'Website builder', de: 'Website-Baukasten' },
+    industry: {
+      en: 'Website Builder',
+      fr: 'Création de sites web',
+      es: 'Creador de sitios web',
+      it: 'Website builder',
+      de: 'Website-Baukasten',
+    },
   },
   {
     id: 'harvey',
     title: 'Harvey',
     url: 'https://www.harvey.ai',
-    imageCount: 3, aspect: '16/9', ext: 'png', video: true,
+    imageCount: 3,
+    aspect: '16/9',
+    ext: 'png',
+    video: true,
     about: {
       en: 'Harvey is a generative AI platform for law firms and legal teams, used for research, drafting and document review.',
       fr: "Harvey est une plateforme d'IA générative pour les cabinets d'avocats et les directions juridiques : recherche, rédaction et revue de documents.",
@@ -245,7 +302,10 @@ const SITES: Site[] = [
   {
     id: 'speculo',
     title: 'Speculo',
-    imageCount: 3, aspect: '16/9', ext: 'jpg', video: true,
+    imageCount: 3,
+    aspect: '16/9',
+    ext: 'jpg',
+    video: true,
     uiDesign: true,
     about: {
       en: 'Speculo is AI lead engagement for real-estate agents: its AI calls every new lead within a minute, so no inquiry waits for a callback.',
@@ -258,4 +318,7 @@ const SITES: Site[] = [
   },
 ];
 
-export const CLIENT_SITES: Study[] = SITES.map(study);
+/** Sites kept off the portfolio (their files stay in /public). */
+const HIDDEN = new Set(['servicenow']);
+
+export const CLIENT_SITES: Study[] = SITES.filter((s) => !HIDDEN.has(s.id)).map(study);
