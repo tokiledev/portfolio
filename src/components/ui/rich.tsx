@@ -98,8 +98,11 @@ export function RichTitle({
 }) {
   const MotionTag = motion[Tag];
   let i = 0;
+  // Keyed by the text: a language switch remounts the heading, so words the
+  // new language adds rise in too instead of staying hidden in their masks.
   return (
     <MotionTag
+      key={text}
       className={cn('sf-h', className)}
       aria-label={plain(text)}
       initial='hidden'
