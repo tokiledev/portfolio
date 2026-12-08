@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 
+import { CvPicker, openCvPicker } from '@/components/ui/cv-picker';
 import { LanguageSwitcher } from '@/components/ui/language-switcher';
 import { BtnText, sfButton } from '@/components/ui/sf';
 import { TechChip, type Tech } from '@/data/tech-logos';
@@ -248,13 +249,17 @@ export function SiteFooter() {
         out('mail', 'mailto:ahmadtouqeer1995@gmail.com', 'Email'),
         out('wa', 'https://wa.me/33651964771', 'WhatsApp'),
         out('li', 'https://www.linkedin.com/in/touqeer-ahmad-a788353a2', 'LinkedIn'),
-        out('cv', `${import.meta.env.BASE_URL}Ahmad-Touqeer-CV.pdf`, t('downloadCv')),
+        <button key='cv' type='button' onClick={openCvPicker} className={cn(FT_LINK, 'cursor-pointer')}>
+          <span className='sf-ftlink'>{t('downloadCv')}</span>
+          <ArrowUpRight className='size-3.5 text-g500' />
+        </button>,
       ],
     },
   ];
 
   return (
     <footer className='relative overflow-hidden bg-white pt-24'>
+      <CvPicker />
       <div className='mx-auto flex max-w-[1240px] flex-col gap-14 px-6 md:flex-row md:items-start md:justify-between'>
         {/* Got a project card */}
         <SectionLink

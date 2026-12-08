@@ -4,6 +4,7 @@ import { FancyQr } from '@/components/ui/fancy-qr';
 import { RichTitle } from '@/components/ui/rich';
 import { BookCall } from '@/sections/BookCall';
 import { BtnText, sfButton } from '@/components/ui/sf';
+import { openCvPicker } from '@/components/ui/cv-picker';
 import { useLang } from '@/i18n';
 
 // Closing call to action on a light pastel card: the heading, my photo, the email and
@@ -41,15 +42,10 @@ export function Contact() {
               <Mail />
               <span className='truncate'>ahmadtouqeer1995@gmail.com</span>
             </a>
-            <a
-              href={`${import.meta.env.BASE_URL}Ahmad-Touqeer-CV.pdf`}
-              target='_blank'
-              rel='noopener noreferrer'
-              {...sfButton('white', 'md')}
-            >
+            <button type='button' onClick={openCvPicker} {...sfButton('white', 'md', 'cursor-pointer')}>
               <FileDown />
               <BtnText text={t('downloadCv')} />
-            </a>
+            </button>
           </div>
         </div>
 
